@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8"/>
+  <title>Fortnox – Excelkoppling</title>
+  <style>
+    body{font-family:sans-serif;max-width:600px;margin:40px auto;padding:0 20px;line-height:1.5}
+    code{background:#eee;padding:4px 6px;border-radius:4px}
+  </style>
+</head>
+<body>
+  <h1>Fortnox-aktivering klar ✅</h1>
+  <p>Om allt gick rätt ser du din kod nedan. Kopiera den för nästa steg.</p>
+  <div id="box">Laddar kod...</div>
+  <script>
+    const p = new URLSearchParams(window.location.search);
+    const code = p.get("code");
+    const state = p.get("state");
+    document.getElementById("box").innerHTML = code
+      ? `<strong>Din kod är:</strong> <code>${code}</code><br>State: <code>${state||"-"}</code>`
+      : "Ingen kod hittades.";
+  </script>
+</body>
+</html>
